@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --color-canvas: #111816;
+  --color-surface: #151d1b;
+  --color-surface-elevated: #1b2522;
+  --color-accent: #4f927d;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --chat-canvas: #111816;
+    --chat-surface: #151d1b;
+    --chat-text: #dbe7e2;
+    --chat-muted: #9db0a8;
+    --chat-border: #2b3a36;
+    --chat-header: #17251f;
+    --chat-header-border: #263b35;
+    --chat-demo: #1a2723;
+    --chat-accent-muted: #83a398;
+    --chat-input: #1d2925;
+    --chat-input-border: #344840;
+    --chat-bubble-agent: #1b2522;
+    --chat-bubble-agent-border: #2d3d38;
+    --chat-bubble-agent-text: #dbe7e2;
+    --chat-bubble-user: #377461;
+    --chat-chip: #1b2622;
+    --chat-chip-border: #374941;
+    --chat-chip-text: #bdd0c8;
+    --chat-chip-highlight: #20372f;
+    --chat-chip-highlight-border: #527c6d;
+    --chat-chip-highlight-text: #b9d9cd;
+    --chat-send: #4f927d;
+    --chat-send-hover: #60a990;
+    --chat-send-disabled: #293733;
+    --chat-send-disabled-text: #6e817a;
+    --chat-avatar: #20302a;
+    --chat-avatar-border: #3b5048;
+    --chat-avatar-text: #91b6a7;
+    --chat-error-bg: #30291d;
+    --chat-error-border: #715d3a;
+    --chat-error-text: #eedab0;
+    --chat-shadow: 0 18px 50px rgba(0, 0, 0, 0.38);
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+    --chat-canvas: #dfe7e5;
+    --chat-surface: #f7f9f8;
+    --chat-text: #263b35;
+    --chat-muted: #61716c;
+    --chat-border: #dde6e2;
+    --chat-header: #12362f;
+    --chat-header-border: #183e38;
+    --chat-demo: #edf3f0;
+    --chat-accent-muted: #71877f;
+    --chat-input: #ffffff;
+    --chat-input-border: #cbd7d3;
+    --chat-bubble-agent: #ffffff;
+    --chat-bubble-agent-border: #dde6e2;
+    --chat-bubble-agent-text: #263b35;
+    --chat-bubble-user: #245b4d;
+    --chat-chip: #ffffff;
+    --chat-chip-border: #ccd8d4;
+    --chat-chip-text: #50645d;
+    --chat-chip-highlight: #edf4f1;
+    --chat-chip-highlight-border: #6f9487;
+    --chat-chip-highlight-text: #28574a;
+    --chat-send: #1f5a4b;
+    --chat-send-hover: #17483d;
+    --chat-send-disabled: #dde5e1;
+    --chat-send-disabled-text: #9aa9a3;
+    --chat-avatar: #edf2ef;
+    --chat-avatar-border: #ccd8d4;
+    --chat-avatar-text: #45685d;
+    --chat-error-bg: #fff8eb;
+    --chat-error-border: #ead1a8;
+    --chat-error-text: #704f25;
+    --chat-shadow: 0 18px 50px rgba(23, 55, 47, 0.14);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html,
+  body {
+    overflow: hidden;
+  }
+
+  body,
+  #root {
+    background: #111816;
+  }
+
+  body {
+    color: #dbe7e2;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background: rgba(134, 187, 167, 0.24);
+    color: #f4f8f6;
+  }
+
+  button,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+  }
+}
+
+/* Scrollbars */
+.chat-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb {
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.20);
+  background-clip: padding-box;
+}
+
+.chat-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.34);
+  background-clip: padding-box;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Entrada das mensagens */
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-message-in {
+  animation: message-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes typing-dot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot-1 {
+  animation: typing-dot 1.2s infinite ease-in-out;
+}
+
+.typing-dot-2 {
+  animation: typing-dot 1.2s 0.15s infinite ease-in-out;
+}
+
+.typing-dot-3 {
+  animation: typing-dot 1.2s 0.30s infinite ease-in-out;
+}
+
+.chat-scroll {
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .chat-scroll::-webkit-scrollbar {
+    width: 3px;
+  }
+}
